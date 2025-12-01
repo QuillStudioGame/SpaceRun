@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://dimaam16bl3l1"]
+
+[ext_resource type="Script" uid="uid://bf7imy5f5h4lk" path="res://Scripts/obstacle.gd" id="1_txowr"]
+[ext_resource type="Texture2D" uid="uid://bmwu6amqa5fk" path="res://assets/asteroid3_l.png" id="2_sgl76"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_htng8"]
+radius = 44.0454
+
+[node name="big" type="Area2D" groups=["obstacle", "pullables"]]
+script = ExtResource("1_txowr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_sgl76")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_htng8")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(0.499999, 1.90735e-06)
+scale = Vector2(3.75, 4.4)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

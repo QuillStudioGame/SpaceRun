@@ -1,0 +1,62 @@
+[gd_scene load_steps=7 format=3 uid="uid://v7jg85cxhgjg"]
+
+[ext_resource type="Script" uid="uid://bnnbm24jfew8k" path="res://Scripts/Main_Menu.gd" id="1_c4tk2"]
+[ext_resource type="Texture2D" uid="uid://6vrf0grcp0wg" path="res://assets/ui/landing_page_space.png" id="2_xvotp"]
+[ext_resource type="Texture2D" uid="uid://dw81hl11gdl0x" path="res://assets/ui/start.png" id="3_1edw4"]
+[ext_resource type="Texture2D" uid="uid://dtkua48xefcs2" path="res://assets/ui/start_hover.png" id="4_vnflv"]
+[ext_resource type="Texture2D" uid="uid://cxypo4cmfan52" path="res://assets/ui/exit.png" id="5_ymwpv"]
+[ext_resource type="Texture2D" uid="uid://bsgi52wln8ynv" path="res://assets/ui/exit_hover.png" id="6_1o627"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c4tk2")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_xvotp")
+expand_mode = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -141.5
+offset_top = -376.0
+offset_right = 141.5
+offset_bottom = -72.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "SPACE RUN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayButton" type="TextureButton" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("3_1edw4")
+texture_hover = ExtResource("4_vnflv")
+
+[node name="QuitButton" type="TextureButton" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("5_ymwpv")
+texture_hover = ExtResource("6_1o627")

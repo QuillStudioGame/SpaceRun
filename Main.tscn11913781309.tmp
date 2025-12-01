@@ -1,0 +1,81 @@
+[gd_scene load_steps=5 format=3 uid="uid://sdvknplphi17"]
+
+[ext_resource type="PackedScene" uid="uid://bfbd3yitu78xx" path="res://Player.tscn" id="1_glv2v"]
+[ext_resource type="Script" uid="uid://oxkg56xnwttp" path="res://Main.gd" id="1_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://27mcj1nqg0x5" path="res://Obstacle.tscn" id="2_r0du0"]
+[ext_resource type="PackedScene" uid="uid://cmg0fn7flifwu" path="res://BlackHole.tscn" id="3_cm0pq"]
+
+[node name="Main" type="Node2D"]
+position = Vector2(14, 0)
+script = ExtResource("1_uu6xs")
+obstacle_scene = ExtResource("2_r0du0")
+black_hole_scene = ExtResource("3_cm0pq")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Overlay" type="ColorRect" parent="UI"]
+visible = false
+offset_right = 720.0
+offset_bottom = 480.0
+color = Color(0, 0, 0, 0.533333)
+
+[node name="GameOverMenu" type="VBoxContainer" parent="UI"]
+visible = false
+offset_right = 720.0
+offset_bottom = 480.0
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="UI/GameOverMenu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="UI/GameOverMenu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Score: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BestLabel" type="Label" parent="UI/GameOverMenu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Best: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartLabel" type="Label" parent="UI/GameOverMenu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Press Enter to Restart"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HUD" type="MarginContainer" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_right = -10.0
+grow_horizontal = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/HUD"]
+layout_mode = 2
+
+[node name="ScoreLabelHUD" type="Label" parent="UI/HUD/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Score: 0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BestLabelHUD" type="Label" parent="UI/HUD/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Best: 0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Player" parent="." instance=ExtResource("1_glv2v")]
+position = Vector2(10, 41)

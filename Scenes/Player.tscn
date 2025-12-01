@@ -1,0 +1,141 @@
+[gd_scene load_steps=21 format=3 uid="uid://bfbd3yitu78xx"]
+
+[ext_resource type="Script" uid="uid://bvvknrw8phwyl" path="res://Scripts/player.gd" id="1_kpjcp"]
+[ext_resource type="Texture2D" uid="uid://c4q67lxq3b8ra" path="res://assets/explosion.png" id="3_5ixxa"]
+[ext_resource type="Texture2D" uid="uid://dnftribd4nofm" path="res://assets/alien_red.png" id="3_dewec"]
+[ext_resource type="Texture2D" uid="uid://o672mwsdrflm" path="res://assets/al.png" id="3_kne1u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ixxa"]
+atlas = ExtResource("3_5ixxa")
+region = Rect2(0, 0, 248, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nn08x"]
+atlas = ExtResource("3_5ixxa")
+region = Rect2(248, 0, 248, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52ee3"]
+atlas = ExtResource("3_5ixxa")
+region = Rect2(496, 0, 248, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhhdu"]
+atlas = ExtResource("3_5ixxa")
+region = Rect2(744, 0, 248, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_megsn"]
+atlas = ExtResource("3_5ixxa")
+region = Rect2(992, 0, 248, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yoq75"]
+atlas = ExtResource("3_5ixxa")
+region = Rect2(1240, 0, 248, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ksbbd"]
+atlas = ExtResource("3_5ixxa")
+region = Rect2(1488, 0, 248, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_glx4g"]
+atlas = ExtResource("3_dewec")
+region = Rect2(0, 0, 160, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_miouo"]
+atlas = ExtResource("3_dewec")
+region = Rect2(160, 0, 160, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3h8g"]
+atlas = ExtResource("3_kne1u")
+region = Rect2(0, 0, 160, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1e7my"]
+atlas = ExtResource("3_kne1u")
+region = Rect2(160, 0, 160, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_arntx"]
+atlas = ExtResource("3_kne1u")
+region = Rect2(320, 0, 160, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lslt6"]
+atlas = ExtResource("3_kne1u")
+region = Rect2(480, 0, 160, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulo2v"]
+atlas = ExtResource("3_kne1u")
+region = Rect2(640, 0, 160, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1iu4k"]
+atlas = ExtResource("3_kne1u")
+region = Rect2(800, 0, 160, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hp6x6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ixxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nn08x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52ee3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhhdu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_megsn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yoq75")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ksbbd")
+}],
+"loop": false,
+"name": &"boom",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_glx4g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_miouo")
+}],
+"loop": true,
+"name": &"danger",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3h8g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1e7my")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_arntx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lslt6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ulo2v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1iu4k")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 8.0
+}]
+
+[node name="Player" type="Area2D" groups=["player", "pullables"]]
+collision_mask = 3
+script = ExtResource("1_kpjcp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+process_mode = 1
+sprite_frames = SubResource("SpriteFrames_hp6x6")
+animation = &"fly"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-1, -46, 6, -46, 12, -44, 18, -41, 23, -39, 29, -34, 32, -30, 34, -25, 36, -20, 42, -19, 49, -17, 54, -16, 58, -12, 62, -8, 65, -3, 67, 2, 69, 7, 69, 13, 69, 19, 68, 25, 65, 31, 62, 36, 57, 40, 52, 43, 46, 44, 40, 45, 34, 45, 28, 42, 23, 39, 19, 35, 14, 31, 10, 27, 4, 26, -1, 25, -7, 26, -11, 28, -15, 31, -18, 34, -21, 38, -26, 41, -31, 43, -37, 45, -44, 45, -50, 43, -56, 41, -60, 37, -65, 32, -69, 24, -69, 17, -70, 10, -68, 3, -65, -3, -61, -8, -57, -12, -52, -15, -47, -18, -42, -19, -38, -21, -35, -21, -33, -27, -30, -32, -27, -36, -21, -40, -16, -43, -11, -45)

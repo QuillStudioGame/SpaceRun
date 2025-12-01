@@ -1,0 +1,161 @@
+[gd_scene load_steps=8 format=3 uid="uid://sdvknplphi17"]
+
+[ext_resource type="Script" uid="uid://oxkg56xnwttp" path="res://Scripts/Main.gd" id="1_rgh2o"]
+[ext_resource type="PackedScene" uid="uid://cmg0fn7flifwu" path="res://Scenes/BlackHole.tscn" id="3_v1gob"]
+[ext_resource type="FontFile" uid="uid://djm44l4h55o15" path="res://assets/SHOWG.TTF" id="4_50glp"]
+[ext_resource type="PackedScene" uid="uid://bfbd3yitu78xx" path="res://Scenes/Player.tscn" id="4_jw32o"]
+[ext_resource type="Script" uid="uid://qbixsvsmj8iw" path="res://Scripts/restart_label.gd" id="5_50glp"]
+[ext_resource type="Script" uid="uid://d2qvgqlxu3rcj" path="res://Scenes/parallax_background.gd" id="5_v1gob"]
+[ext_resource type="Texture2D" uid="uid://bh15ndirpivn8" path="res://assets/space_background.png" id="6_jw32o"]
+
+[node name="Main" type="Node2D"]
+position = Vector2(14, 0)
+script = ExtResource("1_rgh2o")
+black_hole_scene = ExtResource("3_v1gob")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Overlay" type="ColorRect" parent="UI"]
+visible = false
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 0.533333)
+
+[node name="GameOverMenu" type="VBoxContainer" parent="UI"]
+visible = false
+custom_minimum_size = Vector2(1280, 720)
+offset_right = 720.0
+offset_bottom = 480.0
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="UI/GameOverMenu"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_50glp")
+theme_override_font_sizes/font_size = 72
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="UI/GameOverMenu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Score: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BestLabel" type="Label" parent="UI/GameOverMenu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Best: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartLabel" type="Label" parent="UI/GameOverMenu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Press Enter to Restart"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("5_50glp")
+
+[node name="GameWinMenu" type="VBoxContainer" parent="UI"]
+visible = false
+custom_minimum_size = Vector2(1280, 720)
+offset_right = 720.0
+offset_bottom = 480.0
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="UI/GameWinMenu"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_50glp")
+theme_override_font_sizes/font_size = 72
+text = "CONGRAtulations!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BestLabel" type="Label" parent="UI/GameWinMenu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "You landed on Earth succefully!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="UI/GameWinMenu"]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+
+[node name="ScoreLabel" type="Label" parent="UI/GameWinMenu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Score: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartLabel" type="Label" parent="UI/GameWinMenu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Press Enter to Restart"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("5_50glp")
+
+[node name="HUD" type="MarginContainer" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -370.0
+offset_bottom = 53.0
+grow_horizontal = 0
+localize_numeral_system = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/HUD"]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="ScoreLabelHUD" type="Label" parent="UI/HUD/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "Score: 0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BestLabelHUD" type="Label" parent="UI/HUD/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "Best: 0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="PauseLabel" type="Label" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -92.5
+offset_top = -33.5
+offset_right = 92.5
+offset_bottom = 33.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_50glp")
+theme_override_font_sizes/font_size = 72
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player" parent="." instance=ExtResource("4_jw32o")]
+position = Vector2(10, 41)
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+process_mode = 1
+script = ExtResource("5_v1gob")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.2, 1)
+motion_mirroring = Vector2(2000, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+texture = ExtResource("6_jw32o")
+centered = false

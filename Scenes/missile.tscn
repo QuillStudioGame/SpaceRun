@@ -1,0 +1,71 @@
+[gd_scene load_steps=10 format=3 uid="uid://berr3x7jm03cf"]
+
+[ext_resource type="Script" uid="uid://b5y3dspckpoj8" path="res://Scripts/Missile.gd" id="1_1g1yv"]
+[ext_resource type="Texture2D" uid="uid://drromwg8bsv4t" path="res://assets/rocket.png" id="2_u28tq"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_1g1yv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u28tq"]
+size = Vector2(96.5, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u28tq"]
+atlas = ExtResource("2_u28tq")
+region = Rect2(0, 0, 260, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bkb3y"]
+atlas = ExtResource("2_u28tq")
+region = Rect2(260, 0, 260, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5epdn"]
+atlas = ExtResource("2_u28tq")
+region = Rect2(520, 0, 260, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3kn2"]
+atlas = ExtResource("2_u28tq")
+region = Rect2(780, 0, 260, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tewhd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u28tq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bkb3y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5epdn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d3kn2")
+}],
+"loop": true,
+"name": &"rotate",
+"speed": 8.0
+}]
+
+[node name="Missile" type="Area2D"]
+process_mode = 1
+position = Vector2(-2, -1)
+script = ExtResource("1_1g1yv")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(50, 11.5)
+scale = Vector2(-99, 24)
+texture = SubResource("CanvasTexture_1g1yv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(-13.25, 1)
+shape = SubResource("RectangleShape2D_u28tq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_tewhd")
+animation = &"rotate"
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
